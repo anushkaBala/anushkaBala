@@ -15,18 +15,20 @@
     .galaxy-orbit-portrait .profile-orbit{transform:translate(-50%,-50%) translateX(var(--orbit-radius))!important;transform-origin:center}
     .galaxy-orbit-planet .planet{transform:translate(-50%,-50%) translateX(var(--orbit-radius))!important;transform-origin:center;animation:planet-spin 8s linear infinite!important}
     .profile-orbit img{animation:portrait-axis-spin 5s ease-in-out infinite!important;transform-style:preserve-3d}
-    /* A bright, animated yellow sunflower, flipped upside down on the planet rim. */
-    .planet-sunflower{position:absolute;z-index:8;left:50%;top:89%;width:112px;height:112px;transform:translate(-50%,-76%) rotate(180deg);transform-origin:50% 82%;pointer-events:none;filter:drop-shadow(0 5px 8px #000b) drop-shadow(0 0 14px #ffe75c);animation:sunflower-shine 2.2s ease-in-out infinite alternate}
-    .planet-sunflower-petal{position:absolute;left:50%;top:50%;width:20px;height:43px;margin:-34px 0 0 -10px;border-radius:75% 75% 20% 20%;transform-origin:50% 34px;clip-path:polygon(50% 0,74% 8%,91% 28%,85% 55%,100% 68%,76% 81%,64% 100%,50% 82%,36% 100%,24% 81%,0 68%,15% 55%,9% 28%,26% 8%);background:linear-gradient(90deg,#ffb900 0%,#fff45c 22%,#fffbb0 43%,#ffd51a 66%,#ffab00 100%);box-shadow:inset 2px 0 4px #fff9,inset -3px 0 4px #e58b00aa,0 0 9px #ffe75c}
-    .planet-sunflower-petal::after{content:'';position:absolute;left:50%;top:6%;width:2px;height:80%;transform:translateX(-50%);background:linear-gradient(#fffde0,#fff081 48%,#efa700);opacity:.95}
-    .planet-sunflower-center{position:absolute;left:50%;top:50%;width:31px;height:31px;transform:translate(-50%,-50%);border:3px solid #fff18a;border-radius:50%;background:repeating-radial-gradient(circle,#eeb943 0 2px,#7b512a 3px 5px,#3f2918 6px 8px);box-shadow:inset -5px -5px 8px #24170f,0 0 0 2px #ffd846,0 0 16px #fff15e}
-    .planet-sunflower-stem{position:absolute;z-index:-1;left:50%;bottom:-24px;width:10px;height:58px;transform:translateX(-50%) rotate(2deg);border-radius:70% 20% 60% 30%;background:linear-gradient(90deg,#164b28,#81d853 48%,#24502b);box-shadow:inset -2px 0 3px #092826,0 0 7px #b5ff69}
-    .planet-sunflower-leaf{position:absolute;z-index:-1;left:54%;bottom:-4px;width:33px;height:16px;border-radius:100% 12% 100% 12%;transform-origin:left center;background:linear-gradient(135deg,#d0ff72,#65c940 54%,#286c29);box-shadow:inset 0 0 3px #edffb4,0 0 7px #b5ff69}
-    .planet-sunflower-leaf-a{transform:rotate(-28deg)}.planet-sunflower-leaf-b{left:43%;transform:scaleX(-1) rotate(-25deg)}
+    /* Keep the flower visible beyond the planet's circular edge instead of clipping it. */
+    .hero-art .planet{overflow:visible!important;isolation:isolate}
+    .planet-sunflower{position:absolute!important;z-index:1000!important;left:50%!important;top:82%!important;width:clamp(112px,16vw,156px)!important;height:clamp(112px,16vw,156px)!important;margin:0!important;transform:translate(-50%,-50%) rotate(180deg)!important;transform-origin:center;pointer-events:none;filter:drop-shadow(0 3px 4px #050713) drop-shadow(0 0 11px #ffd51c);animation:sunflower-shine 1.8s ease-in-out infinite alternate}
+    .planet-sunflower-petal{position:absolute;left:50%;top:50%;width:22px;height:53px;margin:-43px 0 0 -11px;border-radius:68% 68% 25% 25%;transform-origin:50% 43px;clip-path:polygon(50% 0,68% 10%,87% 28%,95% 51%,100% 68%,75% 79%,63% 100%,50% 83%,37% 100%,25% 79%,0 68%,5% 51%,13% 28%,32% 10%);background:linear-gradient(90deg,#f6a900 0%,#ffd51a 18%,#fff477 42%,#ffe230 65%,#f7a900 100%);box-shadow:inset 2px 0 4px #fff8,inset -3px 0 5px #ca7900aa,0 0 8px #ffe33a}
+    .planet-sunflower-petal::after{content:'';position:absolute;left:50%;top:5%;width:2px;height:82%;transform:translateX(-50%);background:linear-gradient(#fffde0,#fff17a 45%,#e89b00);opacity:.95}
+    .planet-sunflower-earth{position:absolute;left:50%;top:50%;width:43px;height:43px;transform:translate(-50%,-50%);overflow:hidden;border:2px solid #d5f7ff;border-radius:50%;background:radial-gradient(circle at 30% 28%,#d1ffff 0 2%,transparent 4%),radial-gradient(ellipse at 38% 38%,#42b9f4 0 23%,#1765c7 46%,#081d58 78%);box-shadow:inset -8px -5px 12px #020c35,0 0 0 2px #ffd533,0 0 13px #bdefff}
+    .planet-sunflower-land{position:absolute;display:block;background:linear-gradient(140deg,#d9e788,#4dab63 65%,#257452);filter:drop-shadow(0 0 2px #e6ffad)}
+    .planet-sunflower-land-a{left:7px;top:8px;width:17px;height:23px;clip-path:polygon(21% 0,76% 7%,100% 32%,71% 41%,83% 63%,51% 76%,44% 100%,20% 79%,26% 57%,0 42%,16% 26%)}
+    .planet-sunflower-land-b{right:4px;top:19px;width:17px;height:16px;clip-path:polygon(7% 10%,43% 0,61% 21%,100% 29%,78% 55%,56% 61%,44% 100%,24% 73%,0 54%)}
+    .planet-sunflower-land-c{left:24px;top:5px;width:8px;height:12px;clip-path:polygon(15% 0,100% 18%,82% 67%,48% 100%,0 56%)}
     @keyframes galaxy-revolve{to{rotate:360deg}}@keyframes planet-spin{to{rotate:360deg}}
     @keyframes portrait-axis-spin{0%,12%{transform:perspective(600px) rotateY(0)}38%{transform:perspective(600px) rotateY(360deg)}50%,100%{transform:perspective(600px) rotateY(0)}}
-    @keyframes sunflower-shine{from{filter:drop-shadow(0 5px 8px #000b) drop-shadow(0 0 8px #ffd900);scale:.98}to{filter:drop-shadow(0 5px 8px #000b) drop-shadow(0 0 24px #fff34a) drop-shadow(0 0 38px #ffc800);scale:1.04}}
-    @media(max-width:700px){.galaxy-orbit-portrait{--orbit-radius:105px}.galaxy-orbit-planet{--orbit-radius:70px}.planet-sunflower{width:88px;height:88px}}
+    @keyframes sunflower-shine{from{filter:drop-shadow(0 3px 4px #050713) drop-shadow(0 0 8px #ffc800);scale:.98}to{filter:drop-shadow(0 3px 4px #050713) drop-shadow(0 0 22px #fff34a) drop-shadow(0 0 36px #ffc400);scale:1.04}}
+    @media(max-width:700px){.galaxy-orbit-portrait{--orbit-radius:105px}.galaxy-orbit-planet{--orbit-radius:70px}.planet-sunflower{width:104px!important;height:104px!important;top:85%!important}.planet-sunflower-earth{width:34px;height:34px}}
     @media(prefers-reduced-motion:reduce){.galaxy-orbit,.galaxy-orbit-planet .planet,.profile-orbit img,.planet-sunflower{animation:none!important}}
   `;
   document.head.append(styles);
@@ -35,13 +37,15 @@
   if (heroArt && !heroArt.querySelector('.galaxy-orbit')) {
     const planet = heroArt.querySelector('.planet');
     const portrait = heroArt.querySelector('.profile-orbit');
-    if (planet && !planet.querySelector('.planet-sunflower')) {
-      const flower = document.createElement('span'); flower.className = 'planet-sunflower'; flower.setAttribute('aria-hidden', 'true');
-      for (let i = 0; i < 16; i += 1) { const petal = document.createElement('i'); petal.className = 'planet-sunflower-petal'; petal.style.transform = `rotate(${i * 22.5}deg) scale(${i % 2 ? .94 : 1})`; flower.append(petal); }
-      const center = document.createElement('b'); center.className = 'planet-sunflower-center'; flower.append(center);
-      const stem = document.createElement('i'); stem.className = 'planet-sunflower-stem'; flower.append(stem);
-      ['a','b'].forEach((side) => { const leaf = document.createElement('i'); leaf.className = `planet-sunflower-leaf planet-sunflower-leaf-${side}`; flower.append(leaf); });
-      planet.append(flower);
+    if (planet) {
+      let flower = planet.querySelector('.planet-sunflower');
+      if (!flower) {
+        flower = document.createElement('span'); flower.className = 'planet-sunflower'; flower.setAttribute('aria-hidden', 'true');
+        for (let i = 0; i < 18; i += 1) { const petal = document.createElement('i'); petal.className = 'planet-sunflower-petal'; petal.style.transform = `rotate(${i * 20}deg) scale(${i % 2 ? .93 : 1})`; flower.append(petal); }
+        const earth = document.createElement('span'); earth.className = 'planet-sunflower-earth';
+        ['a','b','c'].forEach((part) => { const land = document.createElement('i'); land.className = `planet-sunflower-land planet-sunflower-land-${part}`; earth.append(land); });
+        flower.append(earth); planet.append(flower);
+      }
     }
     [{element:planet,className:'galaxy-orbit galaxy-orbit-planet'},{element:portrait,className:'galaxy-orbit galaxy-orbit-portrait'}].forEach(({element,className}) => {
       if (!element) return;
