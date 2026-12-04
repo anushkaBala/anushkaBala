@@ -10,6 +10,25 @@
   storyStyles.href = 'story.css';
   document.head.append(storyStyles);
 
+  const motionStyles = document.createElement('style');
+  motionStyles.textContent = `
+    @keyframes portrait-axis-spin { 0%, 8% { transform: perspective(600px) rotateY(0); } 23% { transform: perspective(600px) rotateY(360deg); } 28%, 100% { transform: perspective(600px) rotateY(0); } }
+    @keyframes portrait-to-planet { 0%, 32% { translate: 0 0; scale: 1; } 39% { translate: 90px 70px; scale: .88; } 44% { translate: 135px 105px; scale: .78; } 54% { translate: 150px 92px; scale: .78; } 64% { translate: 135px 78px; scale: .78; } 74% { translate: 120px 92px; scale: .78; } 84% { translate: 135px 105px; scale: .78; } 94%, 100% { translate: 0 0; scale: 1; } }
+    @keyframes orbit-axis-y { to { rotate: y 360deg; } }
+    @keyframes orbit-axis-z { to { rotate: 360deg; } }
+    .profile-orbit { transform-style: preserve-3d; transform-origin: center; will-change: translate; animation: portrait-to-planet 12s cubic-bezier(.45,0,.2,1) infinite; }
+    .profile-orbit img { transform-style: preserve-3d; backface-visibility: visible; animation: portrait-axis-spin 12s ease-in-out infinite; }
+    .hero-art .planet { transform-style: preserve-3d; animation: orbit-axis-y 20s linear infinite, orbit-axis-z 38s linear infinite; }
+    .hero-art .orbit-one { animation: orbit-axis-z 9s linear infinite!important; }
+    .hero-art .orbit-two { animation: orbit-axis-z 13s linear infinite reverse!important; }
+    .hero-art .orbit-three { animation: orbit-axis-z 18s linear infinite!important; }
+    .projects-section::after { animation: orbit-axis-y 32s linear infinite, planet-glow-pulse 5s ease-in-out infinite alternate!important; }
+    @keyframes planet-glow-pulse { to { filter: brightness(1.35); box-shadow: 0 -12px 72px #8daeffaa; } }
+    @media(max-width:700px) { @keyframes portrait-to-planet { 0%,32% { translate:0 0;scale:1 } 40% { translate:35px 75px;scale:.85 } 58% { translate:48px 92px;scale:.78 } 78% { translate:35px 75px;scale:.85 } 94%,100% { translate:0 0;scale:1 } } }
+    @media(prefers-reduced-motion:reduce) { .profile-orbit,.profile-orbit img,.hero-art .planet,.hero-art .orbit-one,.hero-art .orbit-two,.hero-art .orbit-three,.projects-section::after { animation:none!important; } }
+  `;
+  document.head.append(motionStyles);
+
   const backdrop = document.createElement('div');
   backdrop.className = 'garden-backdrop';
   backdrop.setAttribute('aria-hidden', 'true');
@@ -70,14 +89,16 @@
     grid.before(ribbon);
   }
 
-  // Keep the hiring/contact calls-to-action pointed at a working email link.
-  const roleEmail = 'mailto:anushkabala22@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role';
+  // Use browser-based Gmail compose for the role CTA so it works without a local mail app.
+  const roleCompose = 'https://mail.google.com/mail/?view=cm&fs=1&to=anushkabala22%40gmail.com&su=Let%27s%20talk%20about%20a%20role';
   const contactButton = document.querySelector('.contact-grid .button-primary');
   if (contactButton) {
-    contactButton.href = roleEmail;
+    contactButton.href = roleCompose;
+    contactButton.target = '_blank';
+    contactButton.rel = 'noopener noreferrer';
     contactButton.setAttribute('aria-label', 'Email Anushka about a job or internship opportunity');
   }
-  document.querySelectorAll('.contact-panel a[href^="mailto:"]').forEach((link) => {
+  document.querySelectorAll('.contact-grid a[href^="mailto:"]').forEach((link) => {
     link.href = 'mailto:anushkabala22@gmail.com';
   });
   document.querySelectorAll('.hero-actions a[href^="#"]').forEach((link) => {
