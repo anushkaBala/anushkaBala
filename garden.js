@@ -69,4 +69,24 @@
     ribbon.innerHTML = '<span class="impact-label">REAL-WORLD EXPERIMENTS</span><span>RAILWAY SAFETY <i>✳</i></span><span>CYBERSECURITY <i>✳</i></span><span>CONSTRUCTION WORKER SAFETY <i>✳</i></span>';
     grid.before(ribbon);
   }
+
+  // Keep the hiring/contact calls-to-action pointed at a working email link.
+  const roleEmail = 'mailto:anushkabala22@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20role';
+  const contactButton = document.querySelector('.contact-grid .button-primary');
+  if (contactButton) {
+    contactButton.href = roleEmail;
+    contactButton.setAttribute('aria-label', 'Email Anushka about a job or internship opportunity');
+  }
+  document.querySelectorAll('.contact-panel a[href^="mailto:"]').forEach((link) => {
+    link.href = 'mailto:anushkabala22@gmail.com';
+  });
+  document.querySelectorAll('.hero-actions a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
+      history.replaceState(null, '', link.getAttribute('href'));
+    });
+  });
 })();
