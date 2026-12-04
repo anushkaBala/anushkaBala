@@ -1,33 +1,53 @@
-// Atmospheric visuals plus Anushka's current, story-led portfolio introduction.
+// Existing visual enhancements: story-led hero, floral atmosphere, and galaxy orbits.
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = 'garden.css';
-  document.head.append(stylesheet);
-  const storyStyles = document.createElement('link');
-  storyStyles.rel = 'stylesheet';
-  storyStyles.href = 'story.css';
-  document.head.append(storyStyles);
+  const addStylesheet = (href) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.append(link);
+  };
+  addStylesheet('garden.css');
+  addStylesheet('story.css');
 
   const motionStyles = document.createElement('style');
   motionStyles.textContent = `
-    @keyframes portrait-axis-spin { 0%, 8% { transform: perspective(600px) rotateY(0); } 23% { transform: perspective(600px) rotateY(360deg); } 28%, 100% { transform: perspective(600px) rotateY(0); } }
-    @keyframes portrait-to-planet { 0%, 32% { translate: 0 0; scale: 1; } 39% { translate: 90px 70px; scale: .88; } 44% { translate: 135px 105px; scale: .78; } 54% { translate: 150px 92px; scale: .78; } 64% { translate: 135px 78px; scale: .78; } 74% { translate: 120px 92px; scale: .78; } 84% { translate: 135px 105px; scale: .78; } 94%, 100% { translate: 0 0; scale: 1; } }
-    @keyframes orbit-axis-y { to { rotate: y 360deg; } }
-    @keyframes orbit-axis-z { to { rotate: 360deg; } }
-    .profile-orbit { transform-style: preserve-3d; transform-origin: center; will-change: translate; animation: portrait-to-planet 12s cubic-bezier(.45,0,.2,1) infinite; }
-    .profile-orbit img { transform-style: preserve-3d; backface-visibility: visible; animation: portrait-axis-spin 12s ease-in-out infinite; }
-    .hero-art .planet { transform-style: preserve-3d; animation: orbit-axis-y 20s linear infinite, orbit-axis-z 38s linear infinite; }
-    .hero-art .orbit-one { animation: orbit-axis-z 9s linear infinite!important; }
-    .hero-art .orbit-two { animation: orbit-axis-z 13s linear infinite reverse!important; }
-    .hero-art .orbit-three { animation: orbit-axis-z 18s linear infinite!important; }
-    .projects-section::after { animation: orbit-axis-y 32s linear infinite, planet-glow-pulse 5s ease-in-out infinite alternate!important; }
-    @keyframes planet-glow-pulse { to { filter: brightness(1.35); box-shadow: 0 -12px 72px #8daeffaa; } }
-    @media(max-width:700px) { @keyframes portrait-to-planet { 0%,32% { translate:0 0;scale:1 } 40% { translate:35px 75px;scale:.85 } 58% { translate:48px 92px;scale:.78 } 78% { translate:35px 75px;scale:.85 } 94%,100% { translate:0 0;scale:1 } } }
-    @media(prefers-reduced-motion:reduce) { .profile-orbit,.profile-orbit img,.hero-art .planet,.hero-art .orbit-one,.hero-art .orbit-two,.hero-art .orbit-three,.projects-section::after { animation:none!important; } }
+    .hero-art { position: relative; }
+    .particle-stage { position: absolute; inset: 0; z-index: 1; }
+    .galaxy-orbit { position: absolute; inset: 0; z-index: 4; pointer-events: none; transform-origin: 50% 50%; animation: galaxy-revolve var(--orbit-time) linear infinite; }
+    .galaxy-orbit > * { position: absolute !important; left: 50% !important; top: 50% !important; margin: 0 !important; pointer-events: auto; }
+    .galaxy-orbit-portrait { --orbit-radius: clamp(100px, 19vw, 165px); --orbit-time: 19s; }
+    .galaxy-orbit-planet { --orbit-radius: clamp(68px, 13vw, 112px); --orbit-time: 14s; animation-direction: reverse; }
+    .galaxy-orbit-portrait .profile-orbit { transform: translate(-50%, -50%) translateX(var(--orbit-radius)) !important; transform-origin: center; }
+    .galaxy-orbit-planet .planet { transform: translate(-50%, -50%) translateX(var(--orbit-radius)) !important; transform-origin: center; rotate: 0deg; animation: planet-spin 8s linear infinite !important; }
+    .profile-orbit img { animation: portrait-axis-spin 5s ease-in-out infinite !important; transform-style: preserve-3d; }
+    @keyframes galaxy-revolve { to { rotate: 360deg; } }
+    @keyframes planet-spin { to { rotate: 360deg; } }
+    @keyframes portrait-axis-spin { 0%, 12% { transform: perspective(600px) rotateY(0deg); } 38% { transform: perspective(600px) rotateY(360deg); } 50%, 100% { transform: perspective(600px) rotateY(0deg); } }
+    @media (max-width: 700px) { .galaxy-orbit-portrait { --orbit-radius: 105px; } .galaxy-orbit-planet { --orbit-radius: 70px; } }
+    @media (prefers-reduced-motion: reduce) { .galaxy-orbit, .galaxy-orbit-planet .planet, .profile-orbit img { animation: none !important; } }
   `;
   document.head.append(motionStyles);
+
+  // Keep the nebula in the center and put the portrait and existing planet on separate circular tracks around it.
+  const heroArt = document.querySelector('.hero-art');
+  if (heroArt && !heroArt.querySelector('.galaxy-orbit')) {
+    const planet = heroArt.querySelector('.planet');
+    const portrait = heroArt.querySelector('.profile-orbit');
+    [
+      { element: planet, className: 'galaxy-orbit galaxy-orbit-planet' },
+      { element: portrait, className: 'galaxy-orbit galaxy-orbit-portrait' }
+    ].forEach(({ element, className }) => {
+      if (!element) return;
+      element.classList.remove('old-space-art');
+      const track = document.createElement('div');
+      track.className = className;
+      track.setAttribute('aria-hidden', element.matches('.planet') ? 'true' : 'false');
+      element.parentNode.insertBefore(track, element);
+      track.append(element);
+    });
+    heroArt.querySelectorAll('.orbit, .satellite, .float-chip, .art-caption').forEach((item) => item.classList.add('old-space-art'));
+  }
 
   const backdrop = document.createElement('div');
   backdrop.className = 'garden-backdrop';
@@ -89,25 +109,12 @@
     grid.before(ribbon);
   }
 
-  // Use browser-based Gmail compose for the role CTA so it works without a local mail app.
-  const roleCompose = 'https://mail.google.com/mail/?view=cm&fs=1&to=anushkabala22%40gmail.com&su=Let%27s%20talk%20about%20a%20role';
   const contactButton = document.querySelector('.contact-grid .button-primary');
   if (contactButton) {
-    contactButton.href = roleCompose;
+    contactButton.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=anushkabala22%40gmail.com&su=Let%27s%20talk%20about%20a%20role';
     contactButton.target = '_blank';
     contactButton.rel = 'noopener noreferrer';
     contactButton.setAttribute('aria-label', 'Email Anushka about a job or internship opportunity');
   }
-  document.querySelectorAll('.contact-grid a[href^="mailto:"]').forEach((link) => {
-    link.href = 'mailto:anushkabala22@gmail.com';
-  });
-  document.querySelectorAll('.hero-actions a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (!target) return;
-      event.preventDefault();
-      target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
-      history.replaceState(null, '', link.getAttribute('href'));
-    });
-  });
+  document.querySelectorAll('.contact-grid a[href^="mailto:"]').forEach((link) => { link.href = 'mailto:anushkabala22@gmail.com'; });
 })();
