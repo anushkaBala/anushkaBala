@@ -21,11 +21,15 @@
     .galaxy-orbit-portrait .profile-orbit { transform: translate(-50%, -50%) translateX(var(--orbit-radius)) !important; transform-origin: center; }
     .galaxy-orbit-planet .planet { transform: translate(-50%, -50%) translateX(var(--orbit-radius)) !important; transform-origin: center; rotate: 0deg; animation: planet-spin 8s linear infinite !important; }
     .profile-orbit img { animation: portrait-axis-spin 5s ease-in-out infinite !important; transform-style: preserve-3d; }
+    .planet-sunflower { position: absolute; z-index: 5; left: 50%; top: 50%; width: 58px; height: 58px; transform: translate(-50%,-50%); pointer-events: none; filter: drop-shadow(0 0 8px #ffc857aa); animation: sunflower-sway 4s ease-in-out infinite; }
+    .planet-sunflower-petal { position: absolute; left: 50%; top: 50%; width: 13px; height: 23px; margin: -20px 0 0 -6.5px; border-radius: 80% 80% 48% 48%; transform-origin: 50% 20px; background: linear-gradient(180deg,#fff09a,#ffc12e 72%,#ee8d18); box-shadow: inset 0 0 3px #fff9; }
+    .planet-sunflower-center { position: absolute; left: 50%; top: 50%; width: 19px; height: 19px; transform: translate(-50%,-50%); border: 2px solid #f5bb48; border-radius: 50%; background: radial-gradient(circle,#754322 0 22%,#432414 25% 35%,#96602c 39% 48%,#4c2b19 53% 100%); box-shadow: 0 0 7px #ffcf61; }
     @keyframes galaxy-revolve { to { rotate: 360deg; } }
     @keyframes planet-spin { to { rotate: 360deg; } }
     @keyframes portrait-axis-spin { 0%, 12% { transform: perspective(600px) rotateY(0deg); } 38% { transform: perspective(600px) rotateY(360deg); } 50%, 100% { transform: perspective(600px) rotateY(0deg); } }
-    @media (max-width: 700px) { .galaxy-orbit-portrait { --orbit-radius: 105px; } .galaxy-orbit-planet { --orbit-radius: 70px; } }
-    @media (prefers-reduced-motion: reduce) { .galaxy-orbit, .galaxy-orbit-planet .planet, .profile-orbit img { animation: none !important; } }
+    @keyframes sunflower-sway { 0%,100% { rotate: -5deg; scale: .96; } 50% { rotate: 5deg; scale: 1.04; } }
+    @media (max-width: 700px) { .galaxy-orbit-portrait { --orbit-radius: 105px; } .galaxy-orbit-planet { --orbit-radius: 70px; } .planet-sunflower { scale: .82; } }
+    @media (prefers-reduced-motion: reduce) { .galaxy-orbit, .galaxy-orbit-planet .planet, .profile-orbit img, .planet-sunflower { animation: none !important; } }
   `;
   document.head.append(motionStyles);
 
@@ -34,6 +38,21 @@
   if (heroArt && !heroArt.querySelector('.galaxy-orbit')) {
     const planet = heroArt.querySelector('.planet');
     const portrait = heroArt.querySelector('.profile-orbit');
+    if (planet && !planet.querySelector('.planet-sunflower')) {
+      const flower = document.createElement('span');
+      flower.className = 'planet-sunflower';
+      flower.setAttribute('aria-hidden', 'true');
+      for (let petal = 0; petal < 12; petal += 1) {
+        const part = document.createElement('i');
+        part.className = 'planet-sunflower-petal';
+        part.style.transform = `rotate(${petal * 30}deg)`;
+        flower.append(part);
+      }
+      const center = document.createElement('b');
+      center.className = 'planet-sunflower-center';
+      flower.append(center);
+      planet.append(flower);
+    }
     [
       { element: planet, className: 'galaxy-orbit galaxy-orbit-planet' },
       { element: portrait, className: 'galaxy-orbit galaxy-orbit-portrait' }
